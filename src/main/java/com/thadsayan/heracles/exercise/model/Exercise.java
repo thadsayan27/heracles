@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.AssertTrue;
 import lombok.*;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -37,6 +38,9 @@ public class Exercise {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
+
+    @Column(name = "deleted_at")
+    private Instant deletedAt;
 
     @AssertTrue(message = "User is required unless exercise type is PRESET")
     public boolean isUserValidForExerciseType() {

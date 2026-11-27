@@ -65,16 +65,4 @@ public class UserExerciseController {
                 workoutExerciseService.findExercisesPerformedAfter(user.getId(),after)
         );
     }
-
-    @Operation(
-            summary = "Get top exercises",
-            description = "Fetch Exercises that have been performed the most by the user"
-    )
-    @GetMapping("/top")
-    public ResponseEntity<List<WorkoutExerciseDTO>> getTopExercises(
-            @AuthenticationPrincipal UserPrincipal user) {
-        return ResponseEntity.ok(
-                workoutExerciseService.findTopExercises(user.getId())
-        );
-    }
 }

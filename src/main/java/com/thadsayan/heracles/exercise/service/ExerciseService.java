@@ -11,9 +11,11 @@ import com.thadsayan.heracles.shared.exception.ConflictException;
 import com.thadsayan.heracles.shared.exception.NotFoundException;
 import com.thadsayan.heracles.user.repository.UserRepository;
 import com.thadsayan.heracles.user.model.User;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,7 +33,7 @@ public class ExerciseService {
     }
 
     public List<ExerciseDTO> getAllCustomExercises(UUID userId) {
-        return exerciseMapper.toDTOList(exerciseRepository.findAllByUser_Id(userId));
+        return exerciseMapper.toDTOList(exerciseRepository.findAllByUser_IdAndDeletedAtIsNull(userId));
     }
 
     public List<ExerciseDTO> getAllPublicExercises() {
@@ -40,7 +42,7 @@ public class ExerciseService {
 
     public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId){
         Exercise exercise = exerciseMapper.toEntity(createExerciseRequest);
-        if(exerciseRepository.existsByNameIgnoreCaseAndUserId(exercise.getName(), userId))
+        if(exerciseRepository.existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(exercise.getName(), userId))
             throw new ConflictException("Exercise already exists");
 
         User user = userRepository.getReferenceById(userId);
@@ -48,6 +50,14 @@ public class ExerciseService {
         exercise.setExerciseType(ExerciseType.CUSTOM);
 
         return exerciseMapper.toDTO(exerciseRepository.save(exercise));
+    }
+
+    @Transactional
+    public void deleteExercise(UUID id, UUID userId) {
+        if (exerciseRepository.deleteCustomIfUnused(id, userId) > 0)
+            return;
+        if (exerciseRepository.softDeleteCustom(id, userId, Instant.now()) == 0)
+            throw new NotFoundException("Exercise not found");
     }
 
     public boolean canAccess(UUID id, UUID userId) {

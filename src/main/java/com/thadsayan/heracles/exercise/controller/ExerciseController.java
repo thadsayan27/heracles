@@ -68,4 +68,14 @@ public class ExerciseController {
         List<ExerciseDTO> exercises = exerciseService.getAllPublicExercises();
         return ResponseEntity.ok(exercises);
     }
+
+    @Operation(summary = "Delete custom exercise",
+            description = "Deletes a custom exercise owned by the user. If it is used in workout history it is soft deleted instead. Presets can't be deleted.")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteExercise(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal UserPrincipal user) {
+        exerciseService.deleteExercise(id, user.getId());
+        return ResponseEntity.noContent().build();
+    }
 }
