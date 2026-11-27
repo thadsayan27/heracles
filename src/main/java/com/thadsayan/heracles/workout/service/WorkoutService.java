@@ -10,6 +10,7 @@ import com.thadsayan.heracles.workout.model.Workout;
 import com.thadsayan.heracles.workout.mapper.WorkoutMapper;
 import com.thadsayan.heracles.workout.model.WorkoutExercise;
 import com.thadsayan.heracles.workout.repository.WorkoutRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -59,5 +60,11 @@ public class WorkoutService {
                 performedAtAfter,
                 performedAtBefore
         ));
+    }
+
+    @Transactional
+    public void deleteWorkout(UUID id, UUID userId) {
+        if (workoutRepository.deleteByIdAndUserId(id, userId) == 0)
+            throw new NotFoundException("Workout not found");
     }
 }

@@ -1,6 +1,7 @@
 package com.thadsayan.heracles.workout.controller;
 
 import com.thadsayan.heracles.security.user.UserPrincipal;
+import com.thadsayan.heracles.workout.service.WorkoutExerciseService;
 import com.thadsayan.heracles.workout.service.WorkoutService;
 import com.thadsayan.heracles.workout.dto.CreateWorkoutRequest;
 import com.thadsayan.heracles.workout.dto.WorkoutDTO;
@@ -24,6 +25,7 @@ import java.util.UUID;
 @SecurityRequirement(name = "bearerAuth")
 public class WorkoutController {
     private final WorkoutService workoutService;
+    private final WorkoutExerciseService workoutExerciseService;
 
 
     @Operation(
@@ -56,5 +58,32 @@ public class WorkoutController {
 
         return ResponseEntity.created(location)
                 .body(createdWorkout);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteWorkout(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal UserPrincipal user) {
+        workoutService.deleteWorkout(id, user.getId());
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{workoutId}/exercises/{workoutExerciseId}")
+    public ResponseEntity<Void> deleteWorkoutExercise(
+            @PathVariable UUID workoutId,
+            @PathVariable UUID workoutExerciseId,
+            @AuthenticationPrincipal UserPrincipal user) {
+        workoutExerciseService.deleteWorkoutExercise(workoutId, workoutExerciseId, user.getId());
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}")
+    public ResponseEntity<Void> deleteWorkoutSet(
+            @PathVariable UUID workoutId,
+            @PathVariable UUID workoutExerciseId,
+            @PathVariable UUID setId,
+            @AuthenticationPrincipal UserPrincipal user) {
+        workoutExerciseService.deleteSet(workoutId, workoutExerciseId, setId, user.getId());
+        return ResponseEntity.noContent().build();
     }
 }

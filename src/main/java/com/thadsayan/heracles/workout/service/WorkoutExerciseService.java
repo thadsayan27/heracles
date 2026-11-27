@@ -1,9 +1,14 @@
 package com.thadsayan.heracles.workout.service;
 
 import com.thadsayan.heracles.exercise.service.ExerciseService;
+import com.thadsayan.heracles.shared.exception.NotFoundException;
 import com.thadsayan.heracles.workout.dto.WorkoutExerciseDTO;
 import com.thadsayan.heracles.workout.mapper.WorkoutMapper;
+import com.thadsayan.heracles.workout.model.Workout;
+import com.thadsayan.heracles.workout.model.WorkoutExercise;
 import com.thadsayan.heracles.workout.repository.WorkoutExerciseRepository;
+import com.thadsayan.heracles.workout.repository.WorkoutRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -18,6 +23,7 @@ import java.util.UUID;
 public class WorkoutExerciseService {
 
     private final WorkoutExerciseRepository workoutExerciseRepository;
+    private final WorkoutRepository workoutRepository;
     private final ExerciseService exerciseService;
     private final WorkoutMapper workoutMapper;
 
@@ -27,16 +33,30 @@ public class WorkoutExerciseService {
         return workoutMapper.toWorkoutExerciseDTOList(workoutExerciseRepository.findAllByExerciseIdAndUserId(exerciseId,userId));
     }
 
-    public List<WorkoutExerciseDTO> findTopExercises(UUID userId) {
-        return workoutMapper.toWorkoutExerciseDTOList(workoutExerciseRepository.findTopExercisesByUser_Id(userId));
+
+    public List<WorkoutExerciseDTO> findExercisesPerformedAfter(UUID userId, Instant performedAfter) {
+        return workoutMapper.toWorkoutExerciseDTOList(
+                workoutExerciseRepository.findAllByUserIdPerformedAfter(userId, performedAfter));
     }
 
-    public List<WorkoutExerciseDTO> findExercisesPerformedAfter(UUID workoutId, Instant performedAtAfter) {
-        return workoutMapper.toWorkoutExerciseDTOList(
-                workoutExerciseRepository.findWorkoutExercisesByWorkout_IdAndWorkout_PerformedAtAfter(
-                        workoutId,
-                        performedAtAfter
-                )
-        );
+    @Transactional
+    public void deleteWorkoutExercise(UUID workoutId, UUID workoutExerciseId, UUID userId) {
+        int exerciseNum = workoutExerciseRepository
+                .findExerciseNumOwnedBy(workoutExerciseId, workoutId, userId)
+                .orElseThrow(() -> new NotFoundException("Workout exercise not found"));
+
+        workoutExerciseRepository.deleteByIdDirect(workoutExerciseId);
+        workoutExerciseRepository.shiftExerciseNumsDown(workoutId, exerciseNum);
+    }
+
+    @Transactional
+    public void deleteSet(UUID workoutId, UUID weId, UUID setId, UUID userId) {
+        Workout w = workoutRepository.findByIdAndUser_Id(workoutId, userId)
+                .orElseThrow(() -> new NotFoundException("Workout not found"));
+        WorkoutExercise we = w.getExercises().stream()
+                .filter(x -> x.getId().equals(weId)).findFirst()
+                .orElseThrow(() -> new NotFoundException("Workout exercise not found"));
+        if (!we.getSets().removeIf(s -> s.getId().equals(setId)))
+            throw new NotFoundException("Set not found");
     }
 }
