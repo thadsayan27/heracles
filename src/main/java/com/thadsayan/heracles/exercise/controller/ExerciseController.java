@@ -22,14 +22,14 @@ import java.util.UUID;
 @RestController
 @RequestMapping(value = "/api/exercises", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
-@Tag(name = "Exercises", description = "Create and fetch exercises")
+@Tag(name = "Exercises", description = "Create, fetch and delete exercises")
 @SecurityRequirement(name = "bearerAuth")
 public class ExerciseController {
 
     private final ExerciseService exerciseService;
 
     @Operation(
-            summary = "Get exercise by ID",
+            summary = "Get exercise by id",
             description = "Returns a single exercise"
     )
     @GetMapping("/{id}")

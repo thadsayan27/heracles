@@ -21,7 +21,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/workouts")
 @RequiredArgsConstructor
-@Tag(name = "Workouts", description = "Create and fetch workouts")
+@Tag(name = "Workouts", description = "Create, fetch and delete workouts")
 @SecurityRequirement(name = "bearerAuth")
 public class WorkoutController {
     private final WorkoutService workoutService;
@@ -60,6 +60,10 @@ public class WorkoutController {
                 .body(createdWorkout);
     }
 
+    @Operation(
+            summary = "Delete workout",
+            description = "Delete a workout owned by the user"
+    )
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteWorkout(
             @PathVariable UUID id,
@@ -68,6 +72,10 @@ public class WorkoutController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(
+            summary = "Delete an exercise within a workout",
+            description = "Delete an exercise for a given Workout ID and Exercise ID"
+    )
     @DeleteMapping("/{workoutId}/exercises/{workoutExerciseId}")
     public ResponseEntity<Void> deleteWorkoutExercise(
             @PathVariable UUID workoutId,
@@ -77,6 +85,10 @@ public class WorkoutController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(
+            summary = "Delete a set within a workout",
+            description = "Delete a set for a given Workout ID, Exercise ID, and Set ID"
+    )
     @DeleteMapping("/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}")
     public ResponseEntity<Void> deleteWorkoutSet(
             @PathVariable UUID workoutId,

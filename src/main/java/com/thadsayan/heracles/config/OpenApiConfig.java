@@ -17,7 +17,7 @@ public class OpenApiConfig {
     public OpenAPI customOpenAPI() {
         OpenAPI openAPI = new OpenAPI()
                 .info(new Info()
-                        .title("Heracles API")
+                        .title("heracles API")
                         .version("1.0.0")
                         .description("""
                                 Heracles is a multi-user gym tracking REST API.
