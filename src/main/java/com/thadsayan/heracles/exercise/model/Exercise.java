@@ -1,5 +1,6 @@
 package com.thadsayan.heracles.exercise.model;
 
+import com.thadsayan.heracles.exercise.enums.Equipment;
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.enums.MuscleGroup;
 import com.thadsayan.heracles.user.model.User;
@@ -41,6 +42,9 @@ public class Exercise {
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
+
+    @Column(name = "equipment")
+    private Equipment equipment;
 
     @AssertTrue(message = "User is required unless exercise type is PRESET")
     public boolean isUserValidForExerciseType() {
