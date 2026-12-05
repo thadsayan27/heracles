@@ -41,9 +41,14 @@ public class ExerciseService {
     }
 
     public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId){
-        Exercise exercise = exerciseMapper.toEntity(createExerciseRequest);
-        if(exerciseRepository.existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(exercise.getName(), userId))
+        if (exerciseRepository.existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(
+                createExerciseRequest.getName(), userId))
             throw new ConflictException("Exercise already exists");
+
+        Exercise exercise = exerciseMapper.toEntity(createExerciseRequest);
+        exercise.assignMuscleGroups(
+                createExerciseRequest.getPrimaryMuscleGroups(),
+                createExerciseRequest.getSecondaryMuscleGroups());
 
         User user = userRepository.getReferenceById(userId);
         exercise.setUser(user);
