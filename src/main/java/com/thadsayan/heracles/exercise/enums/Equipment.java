@@ -5,5 +5,6 @@ public enum Equipment {
     BARBELL,
     DUMBBELL,
     CABLE,
-    BODYWEIGHT
+    BODY_WEIGHT,
+    OTHER
 }

@@ -1,5 +1,6 @@
 package com.thadsayan.heracles.exercise;
 
+import com.thadsayan.heracles.exercise.enums.Equipment;
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.enums.MuscleGroup;
 import com.thadsayan.heracles.exercise.model.Exercise;
@@ -65,9 +66,11 @@ class ExerciseRepositoryTest {
         customExercise = Exercise.builder()
                 .name("custom")
                 .exerciseType(ExerciseType.CUSTOM)
-                .primaryMuscleGroup(MuscleGroup.UPPER_BACK)
+                .equipment(Equipment.BODY_WEIGHT)
                 .user(user)
                 .build();
+
+        customExercise.assignMuscleGroups(List.of(MuscleGroup.UPPER_BACK), List.of());
         exerciseRepository.save(customExercise);
     }
 
@@ -76,8 +79,9 @@ class ExerciseRepositoryTest {
         Exercise presetExercise = Exercise.builder()
                 .name("preset")
                 .exerciseType(ExerciseType.PRESET)
-                .primaryMuscleGroup(MuscleGroup.UPPER_BACK)
+                .equipment(Equipment.BODY_WEIGHT)
                 .build();
+        presetExercise.assignMuscleGroups(List.of(MuscleGroup.UPPER_BACK), List.of());
 
         Exercise savedExercise = exerciseRepository.save(presetExercise);
         UUID savedExerciseUUID = savedExercise.getId();
@@ -85,13 +89,12 @@ class ExerciseRepositoryTest {
         Optional<Exercise> result = exerciseRepository.findByIdAndUserId(savedExerciseUUID, user.getId());
 
         assertTrue(result.isPresent());
-        assertEquals(result.get().getId(), savedExerciseUUID);
+        assertEquals(savedExerciseUUID, result.get().getId());
 
         result = exerciseRepository.findByIdAndUserId(savedExerciseUUID, user2.getId());
 
         assertTrue(result.isPresent());
-        assertEquals(result.get().getId(), savedExerciseUUID);
-
+        assertEquals(savedExerciseUUID, result.get().getId());
     }
 
     @Test
