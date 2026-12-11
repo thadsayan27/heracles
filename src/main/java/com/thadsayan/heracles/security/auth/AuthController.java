@@ -3,6 +3,8 @@ package com.thadsayan.heracles.security.auth;
 import com.thadsayan.heracles.security.dto.*;
 import com.thadsayan.heracles.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -32,9 +34,13 @@ public class AuthController {
     private String cookieSameSite;
 
     @Operation(
+            operationId = "login",
             summary = "Login",
-            description = "Authenticates a user and returns an access token and refresh token."
+            description = "Authenticates a user and returns an access token. The refresh token is returned as an HttpOnly cookie."
     )
+    @ApiResponse(responseCode = "200", description = "Authenticated",
+            headers = @Header(name = "Set-Cookie",
+                    description = "HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)"))
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody LoginRequest loginRequest,
@@ -50,9 +56,13 @@ public class AuthController {
     }
 
     @Operation(
-            summary = "Registration",
-            description = "Registers a new user."
+            operationId = "registerUser",
+            summary = "Register user",
+            description = "Registers a new user and sets the refresh token cookie."
     )
+    @ApiResponse(responseCode = "200", description = "Registered and authenticated",
+            headers = @Header(name = "Set-Cookie",
+                    description = "HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)"))
     @PostMapping("/signup")
     public ResponseEntity<AuthResponse> signup(
             @Valid @RequestBody SignUpRequest signUpRequest,
@@ -63,9 +73,13 @@ public class AuthController {
     }
 
     @Operation(
-            summary = "Refresh Token",
-            description = "Refreshes the access token using a valid refresh token."
+            operationId = "refreshAccessToken",
+            summary = "Refresh access token",
+            description = "Refreshes the access token and rotates the refresh token cookie."
     )
+    @ApiResponse(responseCode = "200", description = "Access token refreshed",
+            headers = @Header(name = "Set-Cookie",
+                    description = "Rotated HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)"))
     @PostMapping("/refresh")
     public ResponseEntity<AuthResponse> refreshToken(
             @CookieValue("refreshToken") String refreshToken,
@@ -81,9 +95,13 @@ public class AuthController {
     }
 
     @Operation(
+            operationId = "logout",
             summary = "Logout",
-            description = "Revokes the refresh token family and clears the refresh token cookie."
+            description = "Revokes the refresh token family and clears the refreshToken cookie with Max-Age=0."
     )
+    @ApiResponse(responseCode = "204", description = "Logged out and refresh cookie cleared",
+            headers = @Header(name = "Set-Cookie",
+                    description = "Clears refreshToken; Path=/api/auth; Max-Age=0"))
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(
             @CookieValue(name = "refreshToken", required = false) String refreshToken,

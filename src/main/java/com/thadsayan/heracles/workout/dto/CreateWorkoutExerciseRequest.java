@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.List;
 import java.util.UUID;
@@ -22,6 +23,7 @@ public class CreateWorkoutExerciseRequest {
     @Size(min = 1, message = "Workout exercise must have at least one set")
     @Valid
     private List<CreateWorkoutSetRequest> sets;
+    @Schema(description = "Sequential exercise number within the workout", example = "1", minimum = "0")
     @Min(value = 0, message = "Exercise number must be at least 0")
     private int exerciseNum;
 }

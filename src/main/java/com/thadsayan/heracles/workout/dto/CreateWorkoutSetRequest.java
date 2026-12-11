@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 @Data
 @AllArgsConstructor
@@ -13,11 +14,13 @@ import lombok.NoArgsConstructor;
 public class CreateWorkoutSetRequest {
     @NotNull(message = "Set set must have a type")
     private SetType type;
-    @Min(value = 0, message = "Set Number must be larger than 0")
+    @Schema(description = "Sequential set number within the exercise", example = "2", minimum = "0")
+    @Min(value = 0, message = "Set number must be at least 0")
     private int setNum;
-    @Min(value = 0, message = "Set weight must be larger than or equal to 0")
+    @Schema(description = "Weight in whole kilograms (kg); use integer kg, for example 32 means 32 kg", example = "32", minimum = "0")
+    @Min(value = 0, message = "Set weight must be at least 0 kg")
     private int weight;
     @NotNull(message = "Set must be associated with a number of repetitions")
-    @Min(value = 0, message = "Set repetitions must be larger than or equal to 0")
+    @Min(value = 0, message = "Set repetitions must be at least 0")
     private int repetitions;
 }

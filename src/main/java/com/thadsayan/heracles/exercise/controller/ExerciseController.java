@@ -1,16 +1,19 @@
 package com.thadsayan.heracles.exercise.controller;
 
+import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
 import com.thadsayan.heracles.exercise.dto.PaginationRequest;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
-import com.thadsayan.heracles.common.response.OffsetResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -30,7 +33,8 @@ public class ExerciseController {
     private final ExerciseService exerciseService;
 
     @Operation(
-            summary = "Get exercise by id",
+            operationId = "getExerciseById",
+            summary = "Get exercise by ID",
             description = "Returns a single exercise"
     )
     @GetMapping("/{id}")
@@ -42,9 +46,12 @@ public class ExerciseController {
     }
 
     @Operation(
+            operationId = "createExercise",
             summary = "Create exercise",
             description = "Create a new Exercise"
     )
+    @ApiResponse(responseCode = "201", description = "Exercise created",
+            headers = @Header(name = "Location", description = "URL of the newly created exercise"))
     @PostMapping
     public ResponseEntity<ExerciseDTO> createExercise(
             @Valid @RequestBody CreateExerciseRequest createExerciseRequest,
@@ -61,19 +68,22 @@ public class ExerciseController {
     }
 
     @Operation(
+            operationId = "getPublicExercises",
             summary = "Get public exercises",
             description = "Returns a List of all default Exercises"
     )
     @GetMapping("/public")
     public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllPublicExercises(
-            @Valid @ModelAttribute PaginationRequest pagination
+            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination
     ) {
         OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllPublicExercises(pagination.getOffset(), pagination.getLimit());
         return ResponseEntity.ok(exercises);
     }
 
-    @Operation(summary = "Delete custom exercise",
+    @Operation(operationId = "deleteExercise",
+            summary = "Delete custom exercise",
             description = "Deletes a custom exercise owned by the user. If it is used in workout history it is soft deleted instead. Presets can't be deleted.")
+    @ApiResponse(responseCode = "204", description = "Exercise deleted or soft-deleted")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteExercise(
             @PathVariable UUID id,

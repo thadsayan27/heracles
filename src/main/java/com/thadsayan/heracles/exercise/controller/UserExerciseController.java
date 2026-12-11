@@ -8,6 +8,7 @@ import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.workout.dto.WorkoutExerciseDTO;
 import com.thadsayan.heracles.workout.service.WorkoutExerciseService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -16,6 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springdoc.core.annotations.ParameterObject;
 
 import java.time.Instant;
 import java.util.List;
@@ -32,18 +34,20 @@ public class UserExerciseController {
     private final WorkoutExerciseService workoutExerciseService;
 
     @Operation(
+            operationId = "getCustomExercises",
             summary = "Get all custom exercises",
             description = "Fetch all exercises created by the User"
     )
     @GetMapping("/custom")
     public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllCustomExercises(
             @AuthenticationPrincipal UserPrincipal user,
-            @Valid @ModelAttribute PaginationRequest pagination) {
+            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination) {
         OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllCustomExercises(user.getId(), pagination.getOffset(), pagination.getLimit());
         return ResponseEntity.ok(exercises);
     }
 
     @Operation(
+            operationId = "getPerformedExercise",
             summary = "Get performed exercise",
             description = "Fetch all the performed exercises for a given exercise"
     )
@@ -58,11 +62,13 @@ public class UserExerciseController {
     }
 
     @Operation(
-            summary = "Get exercise for a time period",
+            operationId = "getExercisesPerformedAfter",
+            summary = "Get exercises performed after a date",
             description = "Fetch all Exercises that have been performed after the given date"
     )
     @GetMapping("/workout_exercises/performed")
     public ResponseEntity<List<WorkoutExerciseDTO>> getWorkoutExercisesPerformedAfter(
+            @Parameter(description = "Inclusive UTC start instant in ISO-8601 format", example = "2026-07-01T00:00:00Z")
             @RequestParam Instant after,
             @AuthenticationPrincipal UserPrincipal user) {
         return ResponseEntity.ok(

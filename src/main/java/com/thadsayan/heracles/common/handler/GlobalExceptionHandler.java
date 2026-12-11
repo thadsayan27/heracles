@@ -10,16 +10,19 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestCookieException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.validation.BindException;
 
 import java.time.Instant;
 import java.util.List;
 
-@RestController
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
@@ -102,6 +105,57 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiErrorResponse> handleMalformedJson(
+            HttpMessageNotReadableException ex,
+            HttpServletRequest request) {
+        return buildApiErrorResponse(HttpStatus.BAD_REQUEST, "Malformed JSON request", request.getRequestURI());
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiErrorResponse> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex,
+            HttpServletRequest request) {
+        return buildApiErrorResponse(HttpStatus.BAD_REQUEST,
+                "Invalid value for parameter '" + ex.getName() + "'",
+                request.getRequestURI());
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ApiErrorResponse> handleMissingParameter(
+            MissingServletRequestParameterException ex,
+            HttpServletRequest request) {
+        return buildApiErrorResponse(HttpStatus.BAD_REQUEST,
+                "Missing required parameter '" + ex.getParameterName() + "'",
+                request.getRequestURI());
+    }
+
+    @ExceptionHandler(MissingRequestCookieException.class)
+    public ResponseEntity<ApiErrorResponse> handleMissingCookie(
+            MissingRequestCookieException ex,
+            HttpServletRequest request) {
+        return buildApiErrorResponse(HttpStatus.BAD_REQUEST,
+                "Missing required cookie '" + ex.getCookieName() + "'",
+                request.getRequestURI());
+    }
+
+    @ExceptionHandler(BindException.class)
+    public ResponseEntity<ApiErrorResponse> handleBindException(
+            BindException ex,
+            HttpServletRequest request) {
+        List<ApiErrorResponse.FieldError> fieldErrors = ex.getFieldErrors()
+                .stream()
+                .map(error -> ApiErrorResponse.FieldError.builder()
+                        .field(error.getField())
+                        .message(error.getDefaultMessage())
+                        .build())
+                .toList();
+        return buildApiErrorResponse(HttpStatus.BAD_REQUEST,
+                "Invalid request parameters",
+                request.getRequestURI(),
+                fieldErrors);
+    }
+
     private ResponseEntity<ApiErrorResponse> buildApiErrorResponse(
             HttpStatus status,
             String message,
@@ -118,6 +172,7 @@ public class GlobalExceptionHandler {
         ApiErrorResponse error = ApiErrorResponse.builder()
                 .timestamp(Instant.now())
                 .status(status.value())
+                .error(status.getReasonPhrase())
                 .message(message)
                 .path(path)
                 .errors(errors)

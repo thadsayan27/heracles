@@ -118,12 +118,13 @@ curl -s -X POST "$BASE_URL/api/auth/login" \
 
 Example response:
 
+```text
+Set-Cookie: refreshToken=<refresh-token>; Path=/api/auth; Max-Age=172800; HttpOnly; SameSite=Lax
+```
+
 ```json
 {
-"accessToken": "eyJhbGciOiJIUzI1NiJ9...",
-"expiresIn": 1800000,
-"refreshToken": "eyJhbGciOiJIUzI1NiJ9...",
-"refreshExpiresIn": 172800000
+  "accessToken": "eyJhbGciOiJIUzI1NiJ9..."
 }
 ```
 ---
@@ -133,22 +134,29 @@ Example response:
 
 ```sh
 curl -s -X POST "$BASE_URL/api/auth/refresh" \
-  -H "Content-Type: application/json" \
-  -d "{
-    \"refreshToken\": \"$REFRESH_TOKEN\"
-  }"
+  -H "Cookie: refreshToken=$REFRESH_TOKEN"
 ```
 
 Example response:
 
+```text
+Set-Cookie: refreshToken=<rotated-refresh-token>; Path=/api/auth; Max-Age=172800; HttpOnly; SameSite=Lax
+```
+
 ```json
 {
-  "accessToken": "eyJhbGciOiJIUzI1NiJ9...",
-  "expiresIn": 1800000,
-  "refreshToken": "eyJhbGciOiJIUzI1NiJ9...",
-  "refreshExpiresIn": 172800000
+  "accessToken": "eyJhbGciOiJIUzI1NiJ9..."
 }
 ```
+
+### Logout
+
+```sh
+curl -i -X POST "$BASE_URL/api/auth/logout" \
+  -H "Cookie: refreshToken=$REFRESH_TOKEN"
+```
+
+This revokes the refresh-token family and returns `204 No Content` with a cleared `refreshToken` cookie.
 ---
 
 ### Exercise
@@ -161,7 +169,9 @@ curl -i -X POST "$BASE_URL/api/exercises" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Incline Dumbbell Press",
-    "primaryMuscleGroup": "CHEST"
+    "primaryMuscleGroups": ["CHEST", "TRICEPS"],
+    "secondaryMuscleGroups": ["SHOULDERS"],
+    "equipment": "DUMBBELL"
   }'
 ```
 
@@ -222,7 +232,7 @@ curl -i -X POST "$BASE_URL/api/workouts" \
 Valid JWT is mandatory
 
 ```sh
-curl -i -X GET "$BASE_URL/api/exercises/custom"
+curl -i -X GET "$BASE_URL/api/me/exercises/custom"
 ```
 
 Expected response:
