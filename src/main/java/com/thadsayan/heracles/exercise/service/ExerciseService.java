@@ -9,11 +9,17 @@ import com.thadsayan.heracles.exercise.mapper.ExerciseMapper;
 import com.thadsayan.heracles.exercise.model.Exercise;
 import com.thadsayan.heracles.shared.exception.ConflictException;
 import com.thadsayan.heracles.shared.exception.NotFoundException;
+import com.thadsayan.heracles.shared.pagination.OffsetBasedPageRequest;
+import com.thadsayan.heracles.shared.response.OffsetResponse;
 import com.thadsayan.heracles.user.repository.UserRepository;
 import com.thadsayan.heracles.user.model.User;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
 
 import java.time.Instant;
 import java.util.List;
@@ -26,18 +32,29 @@ public class ExerciseService {
     private final ExerciseMapper exerciseMapper;
     private final UserRepository userRepository;
 
+    private final Sort DEFAULT_SORT =
+            Sort.by(Sort.Order.asc("name"), Sort.Order.asc("id"));
+
     public ExerciseDTO getExerciseById(UUID id, UUID userId) {
         return exerciseRepository.findByIdAndUserId(id, userId)
                 .map(exerciseMapper::toDTO)
                 .orElseThrow(() -> new NotFoundException("Workout not found"));
     }
 
-    public List<ExerciseDTO> getAllCustomExercises(UUID userId) {
-        return exerciseMapper.toDTOList(exerciseRepository.findAllByUser_IdAndDeletedAtIsNull(userId));
+    public OffsetResponse<ExerciseDTO> getAllCustomExercises(UUID userId, long offset, int limit) {
+        Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
+        Page<ExerciseDTO> page = exerciseRepository
+                .findAllByUser_IdAndDeletedAtIsNull(userId,pageable)
+                .map(exerciseMapper::toDTO);
+        return OffsetResponse.from(page, pageable);
     }
 
-    public List<ExerciseDTO> getAllPublicExercises() {
-        return exerciseMapper.toDTOList(exerciseRepository.findAllByExerciseType(ExerciseType.PRESET));
+    public OffsetResponse<ExerciseDTO> getAllPublicExercises(long offset, int limit) {
+        Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
+        Page<ExerciseDTO> page = exerciseRepository
+                .findAllByExerciseType(ExerciseType.PRESET, pageable)
+                .map(exerciseMapper::toDTO);
+        return OffsetResponse.from(page, pageable);
     }
 
     public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId){
