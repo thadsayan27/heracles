@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT:5432}/${POSTGRES_DB}
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+heracles:
+  jwt:
+    expiration-ms: 9000          # 15 minutes
+    refresh-expiration-ms: 172800000 # 48 hours
+    cookie-secure: true
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.security: WARN
