@@ -2,7 +2,6 @@ package com.thadsayan.heracles.exercise;
 
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
-import com.thadsayan.heracles.exercise.dto.PaginationRequest;
 import com.thadsayan.heracles.exercise.enums.Equipment;
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.enums.MuscleGroup;

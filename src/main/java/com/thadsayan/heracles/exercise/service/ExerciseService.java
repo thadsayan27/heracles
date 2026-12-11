@@ -1,18 +1,18 @@
 package com.thadsayan.heracles.exercise.service;
 
 
-import com.thadsayan.heracles.exercise.repository.ExerciseRepository;
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.mapper.ExerciseMapper;
 import com.thadsayan.heracles.exercise.model.Exercise;
+import com.thadsayan.heracles.exercise.repository.ExerciseRepository;
 import com.thadsayan.heracles.shared.exception.ConflictException;
 import com.thadsayan.heracles.shared.exception.NotFoundException;
 import com.thadsayan.heracles.shared.pagination.OffsetBasedPageRequest;
 import com.thadsayan.heracles.shared.response.OffsetResponse;
-import com.thadsayan.heracles.user.repository.UserRepository;
 import com.thadsayan.heracles.user.model.User;
+import com.thadsayan.heracles.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,9 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-
 import java.time.Instant;
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -44,7 +42,7 @@ public class ExerciseService {
     public OffsetResponse<ExerciseDTO> getAllCustomExercises(UUID userId, long offset, int limit) {
         Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
         Page<ExerciseDTO> page = exerciseRepository
-                .findAllByUser_IdAndDeletedAtIsNull(userId,pageable)
+                .findAllByUser_IdAndDeletedAtIsNull(userId, pageable)
                 .map(exerciseMapper::toDTO);
         return OffsetResponse.from(page, pageable);
     }
@@ -57,7 +55,7 @@ public class ExerciseService {
         return OffsetResponse.from(page, pageable);
     }
 
-    public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId){
+    public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId) {
         if (exerciseRepository.existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(
                 createExerciseRequest.getName(), userId))
             throw new ConflictException("Exercise already exists");

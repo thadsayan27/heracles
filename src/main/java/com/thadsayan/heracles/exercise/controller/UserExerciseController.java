@@ -4,7 +4,6 @@ import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
 import com.thadsayan.heracles.exercise.dto.PaginationRequest;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
-import com.thadsayan.heracles.shared.pagination.OffsetBasedPageRequest;
 import com.thadsayan.heracles.shared.response.OffsetResponse;
 import com.thadsayan.heracles.workout.dto.WorkoutExerciseDTO;
 import com.thadsayan.heracles.workout.service.WorkoutExerciseService;

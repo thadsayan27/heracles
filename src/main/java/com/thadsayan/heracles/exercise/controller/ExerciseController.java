@@ -1,9 +1,9 @@
 package com.thadsayan.heracles.exercise.controller;
 
-import com.thadsayan.heracles.exercise.dto.PaginationRequest;
-import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
+import com.thadsayan.heracles.exercise.dto.PaginationRequest;
+import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
 import com.thadsayan.heracles.shared.response.OffsetResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -39,7 +38,7 @@ public class ExerciseController {
             @PathVariable UUID id,
             @AuthenticationPrincipal UserPrincipal user) {
 
-        return ResponseEntity.ok(exerciseService.getExerciseById(id,user.getId()));
+        return ResponseEntity.ok(exerciseService.getExerciseById(id, user.getId()));
     }
 
     @Operation(

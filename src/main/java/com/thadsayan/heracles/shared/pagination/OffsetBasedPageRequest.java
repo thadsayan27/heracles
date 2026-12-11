@@ -19,34 +19,60 @@ public class OffsetBasedPageRequest implements Pageable {
         this.sort = sort == null ? Sort.unsorted() : sort;
     }
 
-    @Override public int getPageNumber() { return (int) (offset / limit); }
-    @Override public int getPageSize()   { return limit; }
-    @Override public long getOffset()    { return offset; }
-    @Override public Sort getSort()      { return sort; }
+    @Override
+    public int getPageNumber() {
+        return (int) (offset / limit);
+    }
 
-    @Override public Pageable next() {
+    @Override
+    public int getPageSize() {
+        return limit;
+    }
+
+    @Override
+    public long getOffset() {
+        return offset;
+    }
+
+    @Override
+    public Sort getSort() {
+        return sort;
+    }
+
+    @Override
+    public Pageable next() {
         return new OffsetBasedPageRequest(offset + limit, limit, sort);
     }
 
-    @Override public Pageable previousOrFirst() {
+    @Override
+    public Pageable previousOrFirst() {
         return hasPrevious() ? new OffsetBasedPageRequest(Math.max(0, offset - limit), limit, sort) : first();
     }
 
-    @Override public Pageable first() {
+    @Override
+    public Pageable first() {
         return new OffsetBasedPageRequest(0, limit, sort);
     }
 
-    @Override public Pageable withPage(int pageNumber) {
+    @Override
+    public Pageable withPage(int pageNumber) {
         return new OffsetBasedPageRequest((long) pageNumber * limit, limit, sort);
     }
 
-    @Override public boolean hasPrevious() { return offset > 0; }
+    @Override
+    public boolean hasPrevious() {
+        return offset > 0;
+    }
 
-    @Override public boolean equals(Object o) {
+    @Override
+    public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof OffsetBasedPageRequest that)) return false;
         return offset == that.offset && limit == that.limit && sort.equals(that.sort);
     }
 
-    @Override public int hashCode() { return Objects.hash(offset, limit, sort); }
+    @Override
+    public int hashCode() {
+        return Objects.hash(offset, limit, sort);
+    }
 }
