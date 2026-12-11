@@ -2,7 +2,8 @@ package com.thadsayan.heracles.exercise.repository;
 
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.model.Exercise;
-import com.thadsayan.heracles.user.model.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -10,7 +11,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -34,9 +34,9 @@ public interface ExerciseRepository extends JpaRepository<Exercise, UUID> {
             @Param("userId") UUID userId
     );
 
-    List<Exercise> findAllByUser_IdAndDeletedAtIsNull(UUID userId);
+    Page<Exercise> findAllByUser_IdAndDeletedAtIsNull(UUID userId,  Pageable pageable);
 
-    List<Exercise> findAllByExerciseType(ExerciseType exerciseType);
+    Page<Exercise> findAllByExerciseType(ExerciseType exerciseType, Pageable pageable);
 
     @Query("""
         SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END

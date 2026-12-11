@@ -7,7 +7,7 @@ import com.thadsayan.heracles.exercise.enums.MuscleGroup;
 import com.thadsayan.heracles.exercise.model.Exercise;
 import com.thadsayan.heracles.exercise.repository.ExerciseRepository;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
-import com.thadsayan.heracles.shared.exception.ConflictException;
+import com.thadsayan.heracles.common.exception.ConflictException;
 import com.thadsayan.heracles.testsupport.ContainersConfig;
 import com.thadsayan.heracles.user.enums.Role;
 import com.thadsayan.heracles.user.model.User;
@@ -139,7 +139,7 @@ class ExerciseMuscleGroupsServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        Map<String, ExerciseDTO> byName = exerciseService.getAllCustomExercises(user.getId()).stream()
+        Map<String, ExerciseDTO> byName = exerciseService.getAllCustomExercises(user.getId(),0,20).items().stream()
                 .collect(Collectors.toMap(ExerciseDTO::getName, Function.identity()));
 
         assertEquals(2, byName.size());
@@ -170,6 +170,6 @@ class ExerciseMuscleGroupsServiceTest {
 
         assertEquals(1, updated);
         assertEquals(2, countMuscleRows(dto.getId()));
-        assertTrue(exerciseService.getAllCustomExercises(user.getId()).isEmpty());
+        assertTrue((exerciseService.getAllCustomExercises(user.getId(),0,20)).items().isEmpty());
     }
 }

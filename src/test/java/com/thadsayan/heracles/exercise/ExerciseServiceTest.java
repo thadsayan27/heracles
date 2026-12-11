@@ -8,7 +8,8 @@ import com.thadsayan.heracles.exercise.enums.MuscleGroup;
 import com.thadsayan.heracles.exercise.model.Exercise;
 import com.thadsayan.heracles.exercise.repository.ExerciseRepository;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
-import com.thadsayan.heracles.shared.exception.ConflictException;
+import com.thadsayan.heracles.common.exception.ConflictException;
+import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.testsupport.ContainersConfig;
 import com.thadsayan.heracles.user.repository.UserRepository;
 import com.thadsayan.heracles.user.enums.Role;
@@ -132,9 +133,9 @@ class ExerciseServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        List<ExerciseDTO> exercises = exerciseService.getAllCustomExercises(user.getId());
+        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllCustomExercises(user.getId(),0,20);
 
-        assertEquals(2, exercises.size());
+        assertEquals(2, exercises.items().size());
     }
 
     @Test
@@ -157,10 +158,10 @@ class ExerciseServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        List<ExerciseDTO> exercises = exerciseService.getAllPublicExercises();
+        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllPublicExercises(0,20);
 
-        assertFalse(exercises.isEmpty());
-        assertTrue(exercises.stream()
+        assertFalse(exercises.items().isEmpty());
+        assertTrue(exercises.items().stream()
                 .allMatch(e -> e.getPrimaryMuscleGroups().equals(List.of(MuscleGroup.UPPER_BACK))));
     }
 }

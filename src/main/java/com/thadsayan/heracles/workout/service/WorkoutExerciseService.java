@@ -1,7 +1,7 @@
 package com.thadsayan.heracles.workout.service;
 
 import com.thadsayan.heracles.exercise.service.ExerciseService;
-import com.thadsayan.heracles.shared.exception.NotFoundException;
+import com.thadsayan.heracles.common.exception.NotFoundException;
 import com.thadsayan.heracles.workout.dto.WorkoutExerciseDTO;
 import com.thadsayan.heracles.workout.mapper.WorkoutMapper;
 import com.thadsayan.heracles.workout.model.Workout;

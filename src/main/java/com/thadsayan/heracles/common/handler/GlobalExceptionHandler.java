@@ -1,7 +1,7 @@
-package com.thadsayan.heracles.shared.handler;
+package com.thadsayan.heracles.common.handler;
 
-import com.thadsayan.heracles.shared.exception.ApiException;
-import com.thadsayan.heracles.shared.response.ApiErrorResponse;
+import com.thadsayan.heracles.common.exception.ApiException;
+import com.thadsayan.heracles.common.response.ApiErrorResponse;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
