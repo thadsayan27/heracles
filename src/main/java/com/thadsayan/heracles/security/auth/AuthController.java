@@ -4,6 +4,7 @@ import com.thadsayan.heracles.security.dto.*;
 import com.thadsayan.heracles.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -40,7 +41,8 @@ public class AuthController {
     )
     @ApiResponse(responseCode = "200", description = "Authenticated",
             headers = @Header(name = "Set-Cookie",
-                    description = "HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)"))
+                    description = "HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)",
+                    schema = @Schema(type = "string")))
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody LoginRequest loginRequest,
@@ -62,7 +64,8 @@ public class AuthController {
     )
     @ApiResponse(responseCode = "200", description = "Registered and authenticated",
             headers = @Header(name = "Set-Cookie",
-                    description = "HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)"))
+                    description = "HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)",
+                    schema = @Schema(type = "string")))
     @PostMapping("/signup")
     public ResponseEntity<AuthResponse> signup(
             @Valid @RequestBody SignUpRequest signUpRequest,
@@ -79,7 +82,8 @@ public class AuthController {
     )
     @ApiResponse(responseCode = "200", description = "Access token refreshed",
             headers = @Header(name = "Set-Cookie",
-                    description = "Rotated HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)"))
+                    description = "Rotated HttpOnly refreshToken cookie; Path=/api/auth; SameSite as configured; Max-Age=172800 seconds (48 hours)",
+                    schema = @Schema(type = "string")))
     @PostMapping("/refresh")
     public ResponseEntity<AuthResponse> refreshToken(
             @CookieValue("refreshToken") String refreshToken,
@@ -101,7 +105,8 @@ public class AuthController {
     )
     @ApiResponse(responseCode = "204", description = "Logged out and refresh cookie cleared",
             headers = @Header(name = "Set-Cookie",
-                    description = "Clears refreshToken; Path=/api/auth; Max-Age=0"))
+                    description = "Clears refreshToken; Path=/api/auth; Max-Age=0",
+                    schema = @Schema(type = "string")))
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(
             @CookieValue(name = "refreshToken", required = false) String refreshToken,

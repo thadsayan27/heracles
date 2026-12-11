@@ -6,6 +6,8 @@ rules:
   operation-description: warn
   operation-operationId: error
   no-unused-components: warn
+  info-license: off
+  no-server-example.com: off
 
 openapi:
   schemaDefinitionsTagName: Schemas

@@ -8,6 +8,7 @@ import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -51,7 +52,7 @@ public class ExerciseController {
             description = "Create a new Exercise"
     )
     @ApiResponse(responseCode = "201", description = "Exercise created",
-            headers = @Header(name = "Location", description = "URL of the newly created exercise"))
+            headers = @Header(name = "Location", description = "URL of the newly created exercise", schema = @Schema(type = "string", format = "uri")))
     @PostMapping
     public ResponseEntity<ExerciseDTO> createExercise(
             @Valid @RequestBody CreateExerciseRequest createExerciseRequest,

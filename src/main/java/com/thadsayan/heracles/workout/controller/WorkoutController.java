@@ -7,6 +7,7 @@ import com.thadsayan.heracles.workout.service.WorkoutExerciseService;
 import com.thadsayan.heracles.workout.service.WorkoutService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -51,7 +52,7 @@ public class WorkoutController {
             description = "Create a workout with exercises and sets"
     )
     @ApiResponse(responseCode = "201", description = "Workout created",
-            headers = @Header(name = "Location", description = "URL of the newly created workout"))
+            headers = @Header(name = "Location", description = "URL of the newly created workout", schema = @Schema(type = "string", format = "uri")))
     @PostMapping
     public ResponseEntity<WorkoutDTO> createWorkout(
             @Valid @RequestBody CreateWorkoutRequest createWorkoutRequest,
