@@ -1,4 +1,4 @@
-package com.thadsayan.heracles.shared.response;
+package com.thadsayan.heracles.common.response;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

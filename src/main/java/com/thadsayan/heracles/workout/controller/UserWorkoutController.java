@@ -1,7 +1,7 @@
 package com.thadsayan.heracles.workout.controller;
 
 import com.thadsayan.heracles.security.user.UserPrincipal;
-import com.thadsayan.heracles.shared.exception.BadRequestException;
+import com.thadsayan.heracles.common.exception.BadRequestException;
 import com.thadsayan.heracles.workout.dto.WorkoutDTO;
 import com.thadsayan.heracles.workout.service.WorkoutService;
 import io.swagger.v3.oas.annotations.Operation;

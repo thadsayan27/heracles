@@ -1,4 +1,4 @@
-package com.thadsayan.heracles.shared.exception;
+package com.thadsayan.heracles.common.exception;
 
 import org.springframework.http.HttpStatus;
 

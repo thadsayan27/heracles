@@ -1,4 +1,4 @@
-package com.thadsayan.heracles.shared.pagination;
+package com.thadsayan.heracles.common.pagination;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;

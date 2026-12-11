@@ -1,7 +1,7 @@
 package com.thadsayan.heracles.user.service;
 
 import com.thadsayan.heracles.security.dto.SignUpRequest;
-import com.thadsayan.heracles.shared.exception.ConflictException;
+import com.thadsayan.heracles.common.exception.ConflictException;
 import com.thadsayan.heracles.user.enums.Role;
 import com.thadsayan.heracles.user.model.User;
 import com.thadsayan.heracles.user.repository.UserRepository;
