@@ -70,6 +70,8 @@ jobs:
           --config redocly.yaml \
           --title "heracles API Documentation" \
           --output public/index.html
+          
+          cp build/openapi.json public/openapi.json
 
       - name: Upload to GitHub Pages
         uses: actions/upload-pages-artifact@v3

@@ -1,11 +1,14 @@
 package com.thadsayan.heracles.workout.controller;
 
 import com.thadsayan.heracles.security.user.UserPrincipal;
-import com.thadsayan.heracles.workout.service.WorkoutExerciseService;
-import com.thadsayan.heracles.workout.service.WorkoutService;
 import com.thadsayan.heracles.workout.dto.CreateWorkoutRequest;
 import com.thadsayan.heracles.workout.dto.WorkoutDTO;
+import com.thadsayan.heracles.workout.service.WorkoutExerciseService;
+import com.thadsayan.heracles.workout.service.WorkoutService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -30,6 +33,7 @@ public class WorkoutController {
 
 
     @Operation(
+            operationId = "getWorkoutById",
             summary = "Get workout by ID",
             description = "Returns a single workout owned by the user"
     )
@@ -38,14 +42,17 @@ public class WorkoutController {
             @PathVariable UUID id,
             @AuthenticationPrincipal UserPrincipal user) {
 
-        return ResponseEntity.ok(workoutService.getWorkoutById(id,user.getId()));
+        return ResponseEntity.ok(workoutService.getWorkoutById(id, user.getId()));
 
     }
 
     @Operation(
+            operationId = "createWorkout",
             summary = "Create workout",
             description = "Create a workout with exercises and sets"
     )
+    @ApiResponse(responseCode = "201", description = "Workout created",
+            headers = @Header(name = "Location", description = "URL of the newly created workout", schema = @Schema(type = "string", format = "uri")))
     @PostMapping
     public ResponseEntity<WorkoutDTO> createWorkout(
             @Valid @RequestBody CreateWorkoutRequest createWorkoutRequest,
@@ -62,9 +69,11 @@ public class WorkoutController {
     }
 
     @Operation(
+            operationId = "deleteWorkout",
             summary = "Delete workout",
             description = "Delete a workout owned by the user"
     )
+    @ApiResponse(responseCode = "204", description = "Workout deleted")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteWorkout(
             @PathVariable UUID id,
@@ -74,9 +83,11 @@ public class WorkoutController {
     }
 
     @Operation(
+            operationId = "deleteWorkoutExercise",
             summary = "Delete an exercise within a workout",
             description = "Delete an exercise for a given Workout ID and Exercise ID"
     )
+    @ApiResponse(responseCode = "204", description = "Workout exercise deleted")
     @DeleteMapping("/{workoutId}/exercises/{workoutExerciseId}")
     public ResponseEntity<Void> deleteWorkoutExercise(
             @PathVariable UUID workoutId,
@@ -87,9 +98,11 @@ public class WorkoutController {
     }
 
     @Operation(
+            operationId = "deleteWorkoutSet",
             summary = "Delete a set within a workout",
             description = "Delete a set for a given Workout ID, Exercise ID, and Set ID"
     )
+    @ApiResponse(responseCode = "204", description = "Workout set deleted")
     @DeleteMapping("/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}")
     public ResponseEntity<Void> deleteWorkoutSet(
             @PathVariable UUID workoutId,
