@@ -37,7 +37,3 @@ heracles:
     refresh-secret: ${JWT_REFRESH_SECRET_KEY}
     cookie-same-site: lax
     cookie-secure: true
-
-server:
-  servlet:
-    context-path: /api

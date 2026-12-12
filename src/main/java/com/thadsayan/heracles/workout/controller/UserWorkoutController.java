@@ -21,7 +21,7 @@ import org.springdoc.core.annotations.ParameterObject;
 import java.time.Instant;
 
 @RestController
-@RequestMapping(path = "/me/workouts", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(path = "/api/me/workouts", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @Tag(name = "User Workouts", description = "Fetch user specific workouts and performed workouts")
 @SecurityRequirement(name = "bearerAuth")
