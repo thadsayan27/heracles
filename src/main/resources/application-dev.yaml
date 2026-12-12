@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB}
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+heracles:
+  jwt:
+    expiration-ms: 3600000          # 1 hour
+    refresh-expiration-ms: 604800000 # 7 days
+    cookie-secure: false
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.springframework.security: DEBUG
