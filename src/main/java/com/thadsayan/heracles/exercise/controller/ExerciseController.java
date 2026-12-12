@@ -25,7 +25,7 @@ import java.net.URI;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(value = "/api/exercises", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/exercises", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @Tag(name = "Exercises", description = "Create, fetch and delete exercises")
 @SecurityRequirement(name = "bearerAuth")

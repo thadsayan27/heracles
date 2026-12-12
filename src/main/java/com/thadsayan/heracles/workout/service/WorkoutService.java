@@ -12,12 +12,12 @@ import com.thadsayan.heracles.workout.mapper.WorkoutMapper;
 import com.thadsayan.heracles.workout.model.Workout;
 import com.thadsayan.heracles.workout.model.WorkoutExercise;
 import com.thadsayan.heracles.workout.repository.WorkoutRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -34,12 +34,15 @@ public class WorkoutService {
             Sort.by(Sort.Order.desc("performedAt"), Sort.Order.desc("id"));
 
 
+
+    @Transactional(readOnly = true)
     public WorkoutDTO getWorkoutById(UUID id, UUID userId) {
         return workoutRepository.findByIdAndUser_Id(id, userId)
                 .map(workoutMapper::toDTO)
                 .orElseThrow(() -> new NotFoundException("Workout not found"));
     }
 
+    @Transactional(readOnly = true)
     public WorkoutDTO createWorkout(CreateWorkoutRequest createWorkoutRequest, UUID userId) {
         Workout workout = workoutMapper.toEntity(createWorkoutRequest);
 
@@ -58,6 +61,7 @@ public class WorkoutService {
         return workoutMapper.toDTO(workoutRepository.save(workout));
     }
 
+    @Transactional(readOnly = true)
     public OffsetResponse<WorkoutDTO> getAllWorkoutsByUserId(UUID userId, long offset, int limit) {
         Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
         Page<WorkoutDTO> page = workoutRepository
@@ -66,6 +70,7 @@ public class WorkoutService {
         return OffsetResponse.from(page, pageable);
     }
 
+    @Transactional(readOnly = true)
     public OffsetResponse<WorkoutDTO> getWorkoutsByPerformedAtBetween(
             UUID userId,
             Instant performedAtAfter,

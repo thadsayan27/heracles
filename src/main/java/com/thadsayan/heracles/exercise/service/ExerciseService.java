@@ -13,12 +13,12 @@ import com.thadsayan.heracles.common.pagination.OffsetBasedPageRequest;
 import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.user.model.User;
 import com.thadsayan.heracles.user.repository.UserRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -33,12 +33,14 @@ public class ExerciseService {
     private final Sort DEFAULT_SORT =
             Sort.by(Sort.Order.asc("name"), Sort.Order.asc("id"));
 
+    @Transactional(readOnly = true)
     public ExerciseDTO getExerciseById(UUID id, UUID userId) {
         return exerciseRepository.findByIdAndUserId(id, userId)
                 .map(exerciseMapper::toDTO)
                 .orElseThrow(() -> new NotFoundException("Workout not found"));
     }
 
+    @Transactional(readOnly = true)
     public OffsetResponse<ExerciseDTO> getAllCustomExercises(UUID userId, long offset, int limit) {
         Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
         Page<ExerciseDTO> page = exerciseRepository
@@ -47,6 +49,7 @@ public class ExerciseService {
         return OffsetResponse.from(page, pageable);
     }
 
+    @Transactional(readOnly = true)
     public OffsetResponse<ExerciseDTO> getAllPublicExercises(long offset, int limit) {
         Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
         Page<ExerciseDTO> page = exerciseRepository
@@ -55,6 +58,7 @@ public class ExerciseService {
         return OffsetResponse.from(page, pageable);
     }
 
+    @Transactional(readOnly = true)
     public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId) {
         if (exerciseRepository.existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(
                 createExerciseRequest.getName(), userId))

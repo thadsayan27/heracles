@@ -8,10 +8,10 @@ import com.thadsayan.heracles.workout.model.Workout;
 import com.thadsayan.heracles.workout.model.WorkoutExercise;
 import com.thadsayan.heracles.workout.repository.WorkoutExerciseRepository;
 import com.thadsayan.heracles.workout.repository.WorkoutRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
@@ -27,6 +27,7 @@ public class WorkoutExerciseService {
     private final ExerciseService exerciseService;
     private final WorkoutMapper workoutMapper;
 
+    @Transactional(readOnly = true)
     public List<WorkoutExerciseDTO> getWorkoutExercisesByExerciseId(UUID exerciseId, UUID userId) {
         if(!exerciseService.canAccess(exerciseId, userId))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
@@ -34,6 +35,7 @@ public class WorkoutExerciseService {
     }
 
 
+    @Transactional(readOnly = true)
     public List<WorkoutExerciseDTO> findExercisesPerformedAfter(UUID userId, Instant performedAfter) {
         return workoutMapper.toWorkoutExerciseDTOList(
                 workoutExerciseRepository.findAllByUserIdPerformedAfter(userId, performedAfter));
