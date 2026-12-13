@@ -14,10 +14,12 @@ import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.responses.ApiResponses;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -57,6 +59,30 @@ public class OpenApiConfig {
                 Map.of("name", "User Queries",
                         "tags", List.of("User Exercises", "User Workouts"))));
         return openAPI;
+    }
+
+    @Bean
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public OpenApiCustomizer responseFieldsRequired() {
+        return openApi -> {
+            Map<String, Schema> schemas = openApi.getComponents().getSchemas();
+
+            schemas.forEach((name, schema) -> {
+                boolean isResponse = !name.endsWith("Request");
+                if (!isResponse) return;
+
+                Map<String, Schema> properties = schema.getProperties();
+                if (properties == null) return;
+
+                List<String> required = new ArrayList<>();
+                properties.forEach((prop, propSchema) -> {
+                    if (!Boolean.TRUE.equals(propSchema.getNullable())) {
+                        required.add(prop);
+                    }
+                });
+                schema.setRequired(required);
+            });
+        };
     }
 
     @Bean

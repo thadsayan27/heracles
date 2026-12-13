@@ -23,7 +23,8 @@ public class CreateWorkoutExerciseRequest {
     @Size(min = 1, message = "Workout exercise must have at least one set")
     @Valid
     private List<CreateWorkoutSetRequest> sets;
-    @Schema(description = "Sequential exercise number within the workout", example = "1", minimum = "0")
+    @Schema(description = "Sequential exercise number within the workout", example = "1", minimum = "0", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotNull(message = "Exercise number is required")
     @Min(value = 0, message = "Exercise number must be at least 0")
-    private int exerciseNum;
+    private Integer exerciseNum;
 }
