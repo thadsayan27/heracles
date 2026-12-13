@@ -16,10 +16,10 @@ public class ApiErrorResponse {
     @Schema(description = "HTTP status code", example = "400")
     private int status;
     @Schema(description = "HTTP reason phrase", example = "Bad Request")
-    private String error;
     private String message;
-    private String path;
-    private List<FieldError> errors;
+    @Schema(nullable = true) private String error;
+    @Schema(nullable = true) private String path;
+    @Schema(nullable = true) private List<FieldError> errors;
 
     @Data
     @Builder

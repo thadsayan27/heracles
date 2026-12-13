@@ -18,8 +18,9 @@ public class CreateWorkoutRequest {
     @Size(min = 1, max = 255, message = "Workout name must be between 1 and 255 characters")
     private String name;
     @Schema(description = "Zero-based or sequential workout number within the user's history", example = "1", minimum = "0")
+    @NotNull(message = "Workout must have a number")
     @Min(value = 0, message = "Workout number must be at least 0")
-    private int workoutNum;
+    private Integer workoutNum;
     @NotNull(message = "Workout must have exercises")
     @Size(min = 1, message = "Workout must have at least one exercise")
     @Valid
@@ -28,6 +29,7 @@ public class CreateWorkoutRequest {
     @NotNull(message = "Workout date is required")
     private Instant performedAt;
     @Schema(description = "Workout duration in whole minutes", example = "75", minimum = "0")
+    @NotNull(message = "Workout duration is required")
     @Min(value = 0, message = "Duration must be at least 0 minutes")
-    private int durationMinutes;
+    private Integer durationMinutes;
 }

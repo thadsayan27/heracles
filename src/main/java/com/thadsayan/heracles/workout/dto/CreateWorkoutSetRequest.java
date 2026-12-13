@@ -18,9 +18,11 @@ public class CreateWorkoutSetRequest {
     @Min(value = 0, message = "Set number must be at least 0")
     private int setNum;
     @Schema(description = "Weight in whole kilograms (kg); use integer kg, for example 32 means 32 kg", example = "32", minimum = "0")
+    @NotNull(message = "Weight is required")
     @Min(value = 0, message = "Set weight must be at least 0 kg")
-    private int weight;
+    private Integer weight;
+    @Schema(description = "Number of repetitions for the set", example = "10")
     @NotNull(message = "Set must be associated with a number of repetitions")
     @Min(value = 0, message = "Set repetitions must be at least 0")
-    private int repetitions;
+    private Integer repetitions;
 }
