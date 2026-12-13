@@ -1,0 +1,5 @@
+heracles:
+  jwt:
+    expiration-ms: 1800000
+    refresh-expiration-ms: 172800000
+    cookie-secure: false

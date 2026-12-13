@@ -15,7 +15,7 @@ springdoc:
 
 heracles:
   jwt:
-    expiration-ms: 9000          # 15 minutes
+    expiration-ms: 90000        # 15 minutes
     refresh-expiration-ms: 172800000 # 48 hours
     cookie-secure: true
 
