@@ -42,7 +42,7 @@ public class WorkoutService {
                 .orElseThrow(() -> new NotFoundException("Workout not found"));
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public WorkoutDTO createWorkout(CreateWorkoutRequest createWorkoutRequest, UUID userId) {
         Workout workout = workoutMapper.toEntity(createWorkoutRequest);
 

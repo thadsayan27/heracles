@@ -58,7 +58,7 @@ public class ExerciseService {
         return OffsetResponse.from(page, pageable);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public ExerciseDTO createExercise(CreateExerciseRequest createExerciseRequest, UUID userId) {
         if (exerciseRepository.existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(
                 createExerciseRequest.getName(), userId))
