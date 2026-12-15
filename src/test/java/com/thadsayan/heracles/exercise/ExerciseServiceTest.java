@@ -3,7 +3,7 @@ package com.thadsayan.heracles.exercise;
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
 import com.thadsayan.heracles.exercise.dto.FilterRequest;
-import com.thadsayan.heracles.exercise.dto.PaginationRequest;
+import com.thadsayan.heracles.common.pagination.OffsetPaginationRequest;
 import com.thadsayan.heracles.exercise.enums.Equipment;
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.enums.MuscleGroup;
@@ -136,7 +136,7 @@ class ExerciseServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllExercises(user.getId(),new PaginationRequest(),new FilterRequest(Set.of(),Set.of()));
+        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest("",Set.of(),Set.of()));
 
         assertEquals(2, exercises.items().size());
     }
@@ -187,7 +187,7 @@ class ExerciseServiceTest {
         entityManager.clear();
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
-                user.getId(), new PaginationRequest(), new FilterRequest(Set.of(), Set.of()));
+                user.getId(), new OffsetPaginationRequest(), new FilterRequest("", Set.of(), Set.of()));
 
         assertEquals(2, result.items().size());
         assertTrue(result.items().stream().anyMatch(e -> e.getName().equals("Own custom")));
@@ -222,10 +222,10 @@ class ExerciseServiceTest {
         entityManager.clear();
 
         FilterRequest filter = new FilterRequest(
-                Set.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS), Set.of());
+                "", Set.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS), Set.of());
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
-                user.getId(), new PaginationRequest(), filter);
+                user.getId(), new OffsetPaginationRequest(), filter);
 
         assertEquals(2, result.items().size());
         assertTrue(result.items().stream()
@@ -261,11 +261,11 @@ class ExerciseServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        FilterRequest filter = new FilterRequest(
+        FilterRequest filter = new FilterRequest("",
                 Set.of(), Set.of(Equipment.DUMBBELL, Equipment.CABLE));
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
-                user.getId(), new PaginationRequest(), filter);
+                user.getId(), new OffsetPaginationRequest(), filter);
 
         assertEquals(2, result.items().size());
         assertTrue(result.items().stream()
@@ -302,11 +302,12 @@ class ExerciseServiceTest {
         entityManager.clear();
 
         FilterRequest filter = new FilterRequest(
+                "",
                 Set.of(MuscleGroup.CHEST),
                 Set.of(Equipment.DUMBBELL, Equipment.CABLE));
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
-                user.getId(), new PaginationRequest(), filter);
+                user.getId(), new OffsetPaginationRequest(), filter);
 
         assertEquals(1, result.items().size());
         assertEquals("Both match", result.items().getFirst().getName());
