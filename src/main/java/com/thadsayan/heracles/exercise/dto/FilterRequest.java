@@ -10,5 +10,5 @@ public record FilterRequest(
         @Schema(description = "Muscle groups to filter by", example = "CHEST,BACK")
         Set<MuscleGroup> muscleGroups,
         @Schema(description ="Equipment to filter by", example = "MACHINE,BARBELL")
-        Set<Equipment> equipments
+        Set<Equipment> equipment
 ) {}

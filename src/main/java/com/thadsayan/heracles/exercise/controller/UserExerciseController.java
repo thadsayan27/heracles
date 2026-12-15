@@ -39,7 +39,7 @@ public class UserExerciseController {
             summary = "Get all exercises",
             description = "Fetch all available exercises. This endpoint supports pagination and filtering by muscle groups and equipment"
     )
-    @GetMapping("/")
+    @GetMapping
     public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllExercises(
             @AuthenticationPrincipal UserPrincipal user,
             @ParameterObject @Valid @ModelAttribute PaginationRequest pagination,

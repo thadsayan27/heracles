@@ -33,12 +33,12 @@ public class ExerciseSpecification {
 
             List<Predicate> predicates = new ArrayList<>();
 
-            if (filter.equipments() != null
-                    && !filter.equipments().isEmpty()) {
+            if (filter.equipment() != null
+                    && !filter.equipment().isEmpty()) {
 
                 predicates.add(
                         root.get("equipment")
-                                .in(filter.equipments())
+                                .in(filter.equipment())
                 );
             }
 
