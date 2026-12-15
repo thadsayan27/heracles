@@ -5,6 +5,7 @@ import com.thadsayan.heracles.exercise.model.Exercise;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -15,7 +16,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface ExerciseRepository extends JpaRepository<Exercise, UUID> {
+public interface ExerciseRepository extends
+        JpaRepository<Exercise, UUID>,
+        JpaSpecificationExecutor<Exercise> {
     boolean existsByNameIgnoreCaseAndUserIdAndDeletedAtIsNull(String name, UUID userId);  // was existsByNameIgnoreCaseAndUserId
 
 
@@ -33,8 +36,6 @@ public interface ExerciseRepository extends JpaRepository<Exercise, UUID> {
             @Param("exerciseId") UUID exerciseId,
             @Param("userId") UUID userId
     );
-
-    Page<Exercise> findAllByUser_IdAndDeletedAtIsNull(UUID userId,  Pageable pageable);
 
     Page<Exercise> findAllByExerciseType(ExerciseType exerciseType, Pageable pageable);
 
