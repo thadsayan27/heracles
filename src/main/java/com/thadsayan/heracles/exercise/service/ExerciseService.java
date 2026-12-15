@@ -3,6 +3,8 @@ package com.thadsayan.heracles.exercise.service;
 
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
+import com.thadsayan.heracles.exercise.dto.FilterRequest;
+import com.thadsayan.heracles.exercise.dto.PaginationRequest;
 import com.thadsayan.heracles.exercise.enums.ExerciseType;
 import com.thadsayan.heracles.exercise.mapper.ExerciseMapper;
 import com.thadsayan.heracles.exercise.model.Exercise;
@@ -11,12 +13,14 @@ import com.thadsayan.heracles.common.exception.ConflictException;
 import com.thadsayan.heracles.common.exception.NotFoundException;
 import com.thadsayan.heracles.common.pagination.OffsetBasedPageRequest;
 import com.thadsayan.heracles.common.response.OffsetResponse;
+import com.thadsayan.heracles.exercise.repository.ExerciseSpecification;
 import com.thadsayan.heracles.user.model.User;
 import com.thadsayan.heracles.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,10 +45,16 @@ public class ExerciseService {
     }
 
     @Transactional(readOnly = true)
-    public OffsetResponse<ExerciseDTO> getAllCustomExercises(UUID userId, long offset, int limit) {
-        Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
+    public OffsetResponse<ExerciseDTO> getAllExercises(UUID userId, PaginationRequest pagination, FilterRequest filter) {
+        Pageable pageable = new OffsetBasedPageRequest(pagination.getOffset(), pagination.getLimit(), DEFAULT_SORT);
+
+        Specification<Exercise> specification =
+                ExerciseSpecification.accessibleBy(userId)
+                        .and(ExerciseSpecification.notDeleted())
+                        .and(ExerciseSpecification.filter(filter));
+
         Page<ExerciseDTO> page = exerciseRepository
-                .findAllByUser_IdAndDeletedAtIsNull(userId, pageable)
+                .findAll(specification, pageable)
                 .map(exerciseMapper::toDTO);
         return OffsetResponse.from(page, pageable);
     }

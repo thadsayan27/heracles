@@ -1,6 +1,7 @@
 package com.thadsayan.heracles.exercise.controller;
 
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
+import com.thadsayan.heracles.exercise.dto.FilterRequest;
 import com.thadsayan.heracles.exercise.dto.PaginationRequest;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
@@ -34,15 +35,16 @@ public class UserExerciseController {
     private final WorkoutExerciseService workoutExerciseService;
 
     @Operation(
-            operationId = "getCustomExercises",
-            summary = "Get all custom exercises",
-            description = "Fetch all exercises created by the User"
+            operationId = "getExercises",
+            summary = "Get all exercises",
+            description = "Fetch all available exercises. This endpoint supports pagination and filtering by muscle groups and equipment"
     )
-    @GetMapping("/custom")
-    public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllCustomExercises(
+    @GetMapping("/")
+    public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllExercises(
             @AuthenticationPrincipal UserPrincipal user,
-            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination) {
-        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllCustomExercises(user.getId(), pagination.getOffset(), pagination.getLimit());
+            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination,
+            @ParameterObject @Valid @ModelAttribute FilterRequest filter) {
+        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllExercises(user.getId(), pagination, filter);
         return ResponseEntity.ok(exercises);
     }
 

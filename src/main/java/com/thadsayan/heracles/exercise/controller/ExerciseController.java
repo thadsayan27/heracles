@@ -1,9 +1,7 @@
 package com.thadsayan.heracles.exercise.controller;
 
-import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
-import com.thadsayan.heracles.exercise.dto.PaginationRequest;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,7 +12,6 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -66,19 +63,6 @@ public class ExerciseController {
 
         return ResponseEntity.created(location)
                 .body(createdExercise);
-    }
-
-    @Operation(
-            operationId = "getPublicExercises",
-            summary = "Get public exercises",
-            description = "Returns a List of all default Exercises"
-    )
-    @GetMapping("/public")
-    public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllPublicExercises(
-            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination
-    ) {
-        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllPublicExercises(pagination.getOffset(), pagination.getLimit());
-        return ResponseEntity.ok(exercises);
     }
 
     @Operation(operationId = "deleteExercise",
