@@ -3,7 +3,7 @@ package com.thadsayan.heracles.exercise;
 import com.thadsayan.heracles.exercise.dto.CreateExerciseRequest;
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
 import com.thadsayan.heracles.exercise.dto.FilterRequest;
-import com.thadsayan.heracles.exercise.dto.PaginationRequest;
+import com.thadsayan.heracles.common.pagination.OffsetPaginationRequest;
 import com.thadsayan.heracles.exercise.enums.Equipment;
 import com.thadsayan.heracles.exercise.enums.MuscleGroup;
 import com.thadsayan.heracles.exercise.model.Exercise;
@@ -143,7 +143,7 @@ class ExerciseMuscleGroupsServiceTest {
         entityManager.clear();
 
 
-        Map<String, ExerciseDTO> byName = exerciseService.getAllExercises(user.getId(),new PaginationRequest(),new FilterRequest(Set.of(),Set.of())).items().stream()
+        Map<String, ExerciseDTO> byName = exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest(Set.of(),Set.of())).items().stream()
                 .collect(Collectors.toMap(ExerciseDTO::getName, Function.identity()));
 
         assertEquals(2, byName.size());
@@ -174,6 +174,6 @@ class ExerciseMuscleGroupsServiceTest {
 
         assertEquals(1, updated);
         assertEquals(2, countMuscleRows(dto.getId()));
-        assertTrue((exerciseService.getAllExercises(user.getId(),new PaginationRequest(),new FilterRequest(Set.of(),Set.of()))).items().isEmpty());
+        assertTrue((exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest(Set.of(),Set.of()))).items().isEmpty());
     }
 }

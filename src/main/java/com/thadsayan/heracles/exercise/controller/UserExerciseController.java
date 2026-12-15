@@ -2,7 +2,7 @@ package com.thadsayan.heracles.exercise.controller;
 
 import com.thadsayan.heracles.exercise.dto.ExerciseDTO;
 import com.thadsayan.heracles.exercise.dto.FilterRequest;
-import com.thadsayan.heracles.exercise.dto.PaginationRequest;
+import com.thadsayan.heracles.common.pagination.OffsetPaginationRequest;
 import com.thadsayan.heracles.exercise.service.ExerciseService;
 import com.thadsayan.heracles.security.user.UserPrincipal;
 import com.thadsayan.heracles.common.response.OffsetResponse;
@@ -42,7 +42,7 @@ public class UserExerciseController {
     @GetMapping
     public ResponseEntity<OffsetResponse<ExerciseDTO>> getAllExercises(
             @AuthenticationPrincipal UserPrincipal user,
-            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination,
+            @ParameterObject @Valid @ModelAttribute OffsetPaginationRequest pagination,
             @ParameterObject @Valid @ModelAttribute FilterRequest filter) {
         OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllExercises(user.getId(), pagination, filter);
         return ResponseEntity.ok(exercises);

@@ -1,7 +1,7 @@
 package com.thadsayan.heracles.workout.service;
 
 import com.thadsayan.heracles.common.exception.NotFoundException;
-import com.thadsayan.heracles.common.pagination.OffsetBasedPageRequest;
+import com.thadsayan.heracles.common.pagination.OffsetPagination;
 import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.exercise.repository.ExerciseRepository;
 import com.thadsayan.heracles.user.model.User;
@@ -63,7 +63,7 @@ public class WorkoutService {
 
     @Transactional(readOnly = true)
     public OffsetResponse<WorkoutDTO> getAllWorkoutsByUserId(UUID userId, long offset, int limit) {
-        Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
+        Pageable pageable = new OffsetPagination(offset, limit, DEFAULT_SORT);
         Page<WorkoutDTO> page = workoutRepository
                 .findAllByUser_Id(userId, pageable)
                 .map(workoutMapper::toDTO);
@@ -78,7 +78,7 @@ public class WorkoutService {
             int offset,
             int limit
     ) {
-        Pageable pageable = new OffsetBasedPageRequest(offset, limit, DEFAULT_SORT);
+        Pageable pageable = new OffsetPagination(offset, limit, DEFAULT_SORT);
         Page<WorkoutDTO> page = workoutRepository
                 .findWorkoutsByUser_IdAndPerformedAtBetween(
                         userId,

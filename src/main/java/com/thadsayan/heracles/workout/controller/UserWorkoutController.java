@@ -1,9 +1,9 @@
 package com.thadsayan.heracles.workout.controller;
 
+import com.thadsayan.heracles.common.pagination.OffsetPaginationRequest;
 import com.thadsayan.heracles.common.response.OffsetResponse;
 import com.thadsayan.heracles.security.user.UserPrincipal;
 import com.thadsayan.heracles.common.exception.BadRequestException;
-import com.thadsayan.heracles.workout.dto.PaginationRequest;
 import com.thadsayan.heracles.workout.dto.WorkoutDTO;
 import com.thadsayan.heracles.workout.service.WorkoutService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -37,7 +37,7 @@ public class UserWorkoutController {
     @GetMapping("/all")
     public ResponseEntity<OffsetResponse<WorkoutDTO>> getWorkoutByUserId(
             @AuthenticationPrincipal UserPrincipal user,
-            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination
+            @ParameterObject @Valid @ModelAttribute OffsetPaginationRequest pagination
             ) {
         return ResponseEntity.ok(
                 workoutService.getAllWorkoutsByUserId(
@@ -60,7 +60,7 @@ public class UserWorkoutController {
             @RequestParam Instant from,
             @Parameter(description = "Exclusive UTC end instant in ISO-8601 format; must be after 'from'", example = "2026-08-01T00:00:00Z")
             @RequestParam Instant to,
-            @ParameterObject @Valid @ModelAttribute PaginationRequest pagination
+            @ParameterObject @Valid @ModelAttribute OffsetPaginationRequest pagination
     ) {
         if (!from.isBefore(to))
             throw new BadRequestException(
