@@ -143,7 +143,7 @@ class ExerciseMuscleGroupsServiceTest {
         entityManager.clear();
 
 
-        Map<String, ExerciseDTO> byName = exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest(Set.of(),Set.of())).items().stream()
+        Map<String, ExerciseDTO> byName = exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest("",Set.of(),Set.of())).items().stream()
                 .collect(Collectors.toMap(ExerciseDTO::getName, Function.identity()));
 
         assertEquals(2, byName.size());
@@ -174,6 +174,6 @@ class ExerciseMuscleGroupsServiceTest {
 
         assertEquals(1, updated);
         assertEquals(2, countMuscleRows(dto.getId()));
-        assertTrue((exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest(Set.of(),Set.of()))).items().isEmpty());
+        assertTrue((exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest("",Set.of(),Set.of()))).items().isEmpty());
     }
 }

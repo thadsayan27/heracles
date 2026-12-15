@@ -136,7 +136,7 @@ class ExerciseServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest(Set.of(),Set.of()));
+        OffsetResponse<ExerciseDTO> exercises = exerciseService.getAllExercises(user.getId(),new OffsetPaginationRequest(),new FilterRequest("",Set.of(),Set.of()));
 
         assertEquals(2, exercises.items().size());
     }
@@ -187,7 +187,7 @@ class ExerciseServiceTest {
         entityManager.clear();
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
-                user.getId(), new OffsetPaginationRequest(), new FilterRequest(Set.of(), Set.of()));
+                user.getId(), new OffsetPaginationRequest(), new FilterRequest("", Set.of(), Set.of()));
 
         assertEquals(2, result.items().size());
         assertTrue(result.items().stream().anyMatch(e -> e.getName().equals("Own custom")));
@@ -222,7 +222,7 @@ class ExerciseServiceTest {
         entityManager.clear();
 
         FilterRequest filter = new FilterRequest(
-                Set.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS), Set.of());
+                "", Set.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS), Set.of());
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
                 user.getId(), new OffsetPaginationRequest(), filter);
@@ -261,7 +261,7 @@ class ExerciseServiceTest {
         entityManager.flush();
         entityManager.clear();
 
-        FilterRequest filter = new FilterRequest(
+        FilterRequest filter = new FilterRequest("",
                 Set.of(), Set.of(Equipment.DUMBBELL, Equipment.CABLE));
 
         OffsetResponse<ExerciseDTO> result = exerciseService.getAllExercises(
@@ -302,6 +302,7 @@ class ExerciseServiceTest {
         entityManager.clear();
 
         FilterRequest filter = new FilterRequest(
+                "",
                 Set.of(MuscleGroup.CHEST),
                 Set.of(Equipment.DUMBBELL, Equipment.CABLE));
 
